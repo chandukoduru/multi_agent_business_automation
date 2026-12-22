@@ -2,6 +2,8 @@ import React, { useEffect, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { downloadTaskPdf } from "./pdfReport.js";
+import BackgroundLayer from "./BackgroundLayer.jsx";
+import GlassSurface, { GlassRefractionDefinitions } from "./GlassSurface.jsx";
 
 function getApiBase() {
   const pageHost = window.location.hostname;
@@ -15,6 +17,41 @@ function getApiBase() {
 }
 
 const API = getApiBase();
+const BACKGROUND_VIDEO_KEY = "bizagent-background-video";
+const BACKGROUND_VIDEOS = {
+  original: { label: "Original", src: "/bizagent-background.mp4" },
+  alternate: { label: "Alternate", src: "/bizagent-background-alternate.mp4" },
+};
+const THEME_OPTIONS = [
+  { value: "cloud", label: "Cloud" },
+  { value: "midnight", label: "Midnight" },
+  { value: "sunset", label: "Sunset" },
+  { value: "emerald", label: "Emerald" },
+  { value: "violet", label: "Violet" },
+  { value: "sand", label: "Sandstone" },
+  { value: "rose", label: "Rose" },
+  { value: "ocean", label: "Ocean" },
+  { value: "forest", label: "Forest" },
+  { value: "lavender", label: "Lavender" },
+  { value: "amber", label: "Amber" },
+  { value: "graphite", label: "Graphite" },
+  { value: "ice", label: "Ice" },
+  { value: "cherry", label: "Cherry" },
+];
+
+function getStoredBackgroundVideo() {
+  const stored = localStorage.getItem(BACKGROUND_VIDEO_KEY);
+  return Object.prototype.hasOwnProperty.call(BACKGROUND_VIDEOS, stored) ? stored : "original";
+}
+
+function getStoredTheme() {
+  const stored = localStorage.getItem("bizagent-theme");
+  return THEME_OPTIONS.some((theme) => theme.value === stored) ? stored : "midnight";
+}
+
+function getStoredColorMode() {
+  return localStorage.getItem("bizagent-color-mode") === "light" ? "light" : "dark";
+}
 
 const agentInfo = [
   ["research", "Research Agent", "Collects context and identifies verification needs"],
@@ -32,7 +69,6 @@ function getHistoryStatusClass(status) {
 }
 
 export default function App() {
-  const [theme, setTheme] = useState(() => localStorage.getItem("bizagent-theme") || "midnight");
   const [activePage, setActivePage] = useState("home");
   const [form, setForm] = useState({
     business_type: "Online clothing store",
@@ -51,6 +87,9 @@ export default function App() {
   const [historyFilter, setHistoryFilter] = useState("all");
   const [authUser, setAuthUser] = useState(null);
   const [authChecked, setAuthChecked] = useState(false);
+  const [backgroundVideoId, setBackgroundVideoId] = useState(getStoredBackgroundVideo);
+  const [theme, setTheme] = useState(getStoredTheme);
+  const [colorMode, setColorMode] = useState(getStoredColorMode);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [deletingTaskId, setDeletingTaskId] = useState("");
@@ -83,12 +122,18 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
+    document.documentElement.dataset.colorMode = colorMode;
     localStorage.setItem("bizagent-theme", theme);
-  }, [theme]);
+    localStorage.setItem("bizagent-color-mode", colorMode);
+  }, [theme, colorMode]);
 
   useEffect(() => {
     localStorage.setItem("bizagent-api-url", API);
   }, []);
+
+  useEffect(() => {
+    localStorage.setItem(BACKGROUND_VIDEO_KEY, backgroundVideoId);
+  }, [backgroundVideoId]);
 
   useEffect(() => {
     if (task && activePage === taskOrigin) {
@@ -269,23 +314,10 @@ export default function App() {
     setActivePage("history");
   }
 
-  function handleOverviewPointerMove(event) {
-    if (event.pointerType === "touch" || window.matchMedia("(prefers-reduced-motion: reduce), (pointer: coarse), (hover: none)").matches) return;
-    const bounds = event.currentTarget.getBoundingClientRect();
-    if (!bounds.width || !bounds.height) return;
-    const horizontal = ((event.clientX - bounds.left) / bounds.width - 0.5) * 2;
-    const vertical = ((event.clientY - bounds.top) / bounds.height - 0.5) * 2;
-    event.currentTarget.style.setProperty("--overview-tilt-x", `${(-vertical * 3).toFixed(2)}deg`);
-    event.currentTarget.style.setProperty("--overview-tilt-y", `${(horizontal * 3).toFixed(2)}deg`);
-  }
-
-  function resetOverviewTilt(event) {
-    event.currentTarget.style.setProperty("--overview-tilt-x", "0deg");
-    event.currentTarget.style.setProperty("--overview-tilt-y", "0deg");
-  }
-
   return (
     <div className="app-shell">
+      <BackgroundLayer page={activePage} videoSrc={BACKGROUND_VIDEOS[backgroundVideoId].src} />
+      <GlassRefractionDefinitions />
       <header className="top-navigation">
         <div className="brand">
           <div className="brand-mark" aria-hidden="true">
@@ -302,25 +334,35 @@ export default function App() {
           <button className={`nav-item ${activePage === "about" ? "active" : ""}`} onClick={() => setActivePage("about")} aria-current={activePage === "about" ? "page" : undefined}>About</button>
           <button className={`nav-item ${activePage === "history" ? "active" : ""}`} onClick={() => setActivePage("history")} aria-current={activePage === "history" ? "page" : undefined}>History</button>
         </nav>
-        <label className="theme-switcher" title="Choose theme">
-          <span>Theme</span>
-          <select value={theme} onChange={(event) => setTheme(event.target.value)} aria-label="Choose theme">
-            <option value="cloud">Cloud</option>
-            <option value="midnight">Midnight</option>
-            <option value="sunset">Sunset</option>
-            <option value="emerald">Emerald</option>
-            <option value="violet">Violet</option>
-            <option value="sand">Sandstone</option>
-            <option value="rose">Rose</option>
-            <option value="ocean">Ocean</option>
-            <option value="forest">Forest</option>
-            <option value="lavender">Lavender</option>
-            <option value="amber">Amber</option>
-            <option value="graphite">Graphite</option>
-            <option value="ice">Ice</option>
-            <option value="cherry">Cherry</option>
-          </select>
-        </label>
+        <div className="visual-switchers">
+          <label className="background-switcher">
+            <span>Background</span>
+            <select
+              value={backgroundVideoId}
+              onChange={(event) => setBackgroundVideoId(event.target.value)}
+              aria-label="Background video"
+            >
+              {Object.entries(BACKGROUND_VIDEOS).map(([id, video]) => (
+                <option value={id} key={id}>{video.label}</option>
+              ))}
+            </select>
+          </label>
+          <label className="theme-switcher">
+            <span>Theme</span>
+            <select value={theme} onChange={(event) => setTheme(event.target.value)} aria-label="Theme">
+              {THEME_OPTIONS.map((option) => (
+                <option value={option.value} key={option.value}>{option.label}</option>
+              ))}
+            </select>
+          </label>
+          <label className="mode-switcher">
+            <span>Mode</span>
+            <select value={colorMode} onChange={(event) => setColorMode(event.target.value)} aria-label="Color mode">
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
+          </label>
+        </div>
         <div className="auth-nav-actions" aria-label="Account">
           {!authChecked ? (
             <span className="auth-nav-loading" role="status" aria-label="Checking account status" />
@@ -360,7 +402,7 @@ export default function App() {
       </header>
 
       <main className="main">
-        <header className="topbar">
+        <GlassSurface as="header" className="topbar" variant="large">
           <div>
             <div className="eyebrow">Autonomous operations</div>
             <h1>{pageHeader[0]}</h1>
@@ -368,19 +410,18 @@ export default function App() {
           </div>
           <div className="status-cluster">
             <div className="status-pill"><span className="status-dot" />System online</div>
-            <span className="status-mode">Draft mode <span aria-hidden="true">·</span> Human-in-the-loop</span>
           </div>
-        </header>
+        </GlassSurface>
 
         {error && <div className="error">{error}</div>}
 
         {activePage === "home" && (
           <>
-        <section
+        <GlassSurface
+          as="section"
           className="project-overview"
+          variant="large"
           aria-labelledby="project-overview-title"
-          onPointerMove={handleOverviewPointerMove}
-          onPointerLeave={resetOverviewTilt}
         >
           <div className="overview-copy">
             <div className="eyebrow">MEET YOUR AI WORKFLOW TEAM</div>
@@ -422,24 +463,24 @@ export default function App() {
             </div>
             <p className="flow-note"><span className="info-icon" aria-hidden="true">i</span><span>Research does not browse live websites. Verify time-sensitive claims; BizAgent creates drafts and does not send messages or perform external actions.</span></p>
           </div>
-        </section>
+        </GlassSurface>
 
         <section className="metrics-grid" aria-label="Task overview">
-          <button type="button" className="metric-card" onClick={() => showHistoryFilter("all")} aria-label={`View all ${history.length} workflows in task history`}>
+          <GlassSurface as="button" type="button" className="metric-card" variant="compact" maxTilt={4} onClick={() => showHistoryFilter("all")} aria-label={`View all ${history.length} workflows in task history`}>
             <span className="metric-icon blue">▦</span><span className="metric-copy"><span className="metric-label">Recent workflows</span><strong>{history.length}</strong><small>View task history <span aria-hidden="true">→</span></small></span>
-          </button>
-          <button type="button" className="metric-card" onClick={() => showHistoryFilter("approved")} aria-label={`View ${approvedCount} approved workflow${approvedCount === 1 ? "" : "s"}`}>
+          </GlassSurface>
+          <GlassSurface as="button" type="button" className="metric-card" variant="compact" maxTilt={4} onClick={() => showHistoryFilter("approved")} aria-label={`View ${approvedCount} approved workflow${approvedCount === 1 ? "" : "s"}`}>
             <span className="metric-icon teal">✓</span><span className="metric-copy"><span className="metric-label">Approved</span><strong>{approvedCount}</strong><small>Human review complete <span aria-hidden="true">→</span></small></span>
-          </button>
-          <button type="button" className="metric-card" onClick={() => showHistoryFilter("awaiting")} aria-label={`View ${reviewCount} workflow${reviewCount === 1 ? "" : "s"} awaiting review`}>
+          </GlassSurface>
+          <GlassSurface as="button" type="button" className="metric-card" variant="compact" maxTilt={4} onClick={() => showHistoryFilter("awaiting")} aria-label={`View ${reviewCount} workflow${reviewCount === 1 ? "" : "s"} awaiting review`}>
             <span className="metric-icon amber">◷</span><span className="metric-copy"><span className="metric-label">Awaiting review</span><strong>{reviewCount}</strong><small>Needs your attention <span aria-hidden="true">→</span></small></span>
-          </button>
+          </GlassSurface>
         </section>
           </>
         )}
 
         {activePage === "workflow" && <section className="content-grid">
-          <div className="panel form-panel">
+          <GlassSurface className="panel form-panel" variant="large">
             <div className="panel-heading">
               <div><div className="eyebrow">NEW WORKFLOW</div><h2>Describe your task</h2></div>
               <span className="step-tag">01 / INPUT</span>
@@ -480,9 +521,9 @@ export default function App() {
               </button>
               <p className="form-footnote">The request is processed by the backend using your configured Groq model.</p>
             </form>
-          </div>
+          </GlassSurface>
 
-          <div className="panel agents-panel">
+          <GlassSurface className="panel agents-panel" variant="large">
             <div className="panel-heading">
               <div><div className="eyebrow">ORCHESTRATION</div><h2>Agent team</h2></div>
               <span className="step-tag">LANGGRAPH</span>
@@ -505,11 +546,11 @@ export default function App() {
               ))}
             </div>
             <div className="approval-mini"><span>♧</span><div><strong>Human approval gate</strong><p>Review is required before sensitive actions.</p></div></div>
-          </div>
+          </GlassSurface>
         </section>}
 
         {task && activePage === taskOrigin && (
-          <section className="panel results-panel" id="task-details" aria-labelledby="task-details-title">
+          <GlassSurface as="section" className="panel results-panel" variant="large" id="task-details" aria-labelledby="task-details-title">
             <div className="panel-heading">
               <div><div className="eyebrow">HISTORY RECORD</div><h2 id="task-details-title">{task.result ? "Task details & results" : "Task details"}</h2></div>
               <div className="result-actions">
@@ -566,10 +607,10 @@ export default function App() {
                 {task.error ? <><strong>Workflow error</strong><p>{task.error}</p></> : <p>No agent outputs are available for this task.</p>}
               </div>
             )}
-          </section>
+          </GlassSurface>
         )}
 
-        {activePage === "about" && <section className="panel about-panel">
+        {activePage === "about" && <GlassSurface as="section" className="panel about-panel" variant="large">
           <div className="panel-heading">
             <div><div className="eyebrow">ABOUT BIZAGENT</div><h2>A small team for your business tasks</h2></div>
             <span className="step-tag">4 SPECIALISTS</span>
@@ -577,26 +618,26 @@ export default function App() {
           <p className="about-intro">BizAgent coordinates a focused AI workflow to turn your request into organized, reviewable work. Each specialist contributes a different part of the result.</p>
           <div className="about-agents">
             {agentInfo.map(([key, name, desc], i) => (
-              <article className="about-agent" key={key}>
+              <GlassSurface as="article" className="about-agent" variant="compact" maxTilt={4} key={key}>
                 <div className={`agent-icon color-${i}`}>{["⌕", "◇", "✉", "▤"][i]}</div>
                 <div><strong>{name}</strong><p>{desc}</p></div>
-              </article>
+              </GlassSurface>
             ))}
           </div>
             <section className="team-roster" aria-labelledby="team-roster-title">
               <h3 id="team-roster-title">BizAgent Team</h3>
               <ul>
-                <li>KODURU CHANDRA OBUL REDDY</li>
-                <li>KASIREDDY JASWANTH REDDY</li>
-                <li>ACCHUKATLA MAHAMMAD</li>
-                <li>KATA HEMANTH KUMAR</li>
-                <li>ILLURI DILEEP KUMAR REDDY</li>
+                <li><span>KODURU CHANDRA OBUL REDDY</span></li>
+                <li><span>KASIREDDY JASWANTH REDDY</span></li>
+                <li><span>ACCHUKATLA MAHAMMAD</span></li>
+                <li><span>KATA HEMANTH KUMAR</span></li>
+                <li><span>ILLURI DILEEP KUMAR REDDY</span></li>
               </ul>
             </section>
           <div className="about-disclaimer"><strong>People stay in control.</strong> Results are drafts for your review. BizAgent does not send messages or take external actions.</div>
-        </section>}
+        </GlassSurface>}
 
-        {activePage === "history" && <section className="panel history-panel">
+        {activePage === "history" && <GlassSurface as="section" className="panel history-panel" variant="large">
           <div className="panel-heading">
             <div><div className="eyebrow">RECENT ACTIVITY</div><h2>Task history</h2></div>
           </div>
@@ -606,14 +647,14 @@ export default function App() {
               ["Approved", approvedCount, "approved"],
               ["Awaiting approval", reviewCount, "awaiting"],
               ["Failed", failedCount, "failed"],
-            ].map(([label, count, kind]) => (
-              <div className={`history-kpi history-kpi-${kind}`} key={kind}>
+            ].map(([label, count, kind], index) => (
+              <GlassSurface as="div" className={`history-kpi history-kpi-${kind}`} variant="compact" maxTilt={4} key={kind} style={{ "--glass-stagger": `${index * 30}ms` }}>
                 <span>{label}</span><strong>{count}</strong>
-              </div>
+              </GlassSurface>
             ))}
           </div>
           <div className="history-toolbar">
-            <div className="history-filter-tabs" aria-label="Filter task history">
+            <div className="history-filter-tabs" data-active-filter={historyFilter} aria-label="Filter task history">
               {[
                 ["all", "All", history.length],
                 ["approved", "Approved", approvedCount],
@@ -638,8 +679,8 @@ export default function App() {
           {filteredHistory.length === 0 ? (
             <p className="history-empty">{history.length === 0 ? "No tasks yet. Submit a request to start your first workflow." : `No ${historyFilter} tasks in history.`}</p>
           ) : (
-            <div className="history-list">{filteredHistory.map((item) => (
-              <article className="history-item" key={item.task_id}>
+            <div className="history-list">{filteredHistory.map((item, index) => (
+              <GlassSurface as="article" className="history-item" variant="compact" maxTilt={4} key={item.task_id} style={{ "--glass-stagger": `${Math.min(index, 9) * 30}ms` }}>
                 <div className="history-item-main">
                   <button className="history-open" onClick={() => openTask(item.task_id)} aria-label={`Open task: ${item.task}`}>
                     <span className="history-symbol" aria-hidden="true">▤</span>
@@ -665,10 +706,10 @@ export default function App() {
                     )}
                   </button>
                 </div>
-              </article>
+              </GlassSurface>
             ))}</div>
           )}
-        </section>}
+        </GlassSurface>}
         <footer>BizAgent · Business workflow assistant · Review generated work before using it.</footer>
       </main>
     </div>

@@ -1,0 +1,260 @@
+.background-layer {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: transparent;
+  mix-blend-mode: normal;
+  color: var(--text);
+}
+
+.background-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .56;
+  background: transparent;
+  mix-blend-mode: normal;
+}
+
+.background-video-tint { position: absolute; inset: 0; }
+
+.background-home-glow {
+  position: absolute;
+  width: min(52vw, 760px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--accent) 11%, transparent), transparent 68%);
+  opacity: .48;
+}
+
+.background-home-glow--one {
+  top: -34%;
+  left: 8%;
+}
+
+.background-home-glow--two {
+  right: -24%;
+  bottom: -42%;
+  width: min(58vw, 820px);
+  opacity: .34;
+  animation: home-glow-drift 34s ease-in-out infinite alternate;
+}
+
+.background-home-glow--one {
+  animation: home-glow-drift 42s ease-in-out infinite alternate-reverse;
+}
+
+.background-home-mesh {
+  position: absolute;
+  inset: -4%;
+  background-image: radial-gradient(color-mix(in srgb, var(--text) 12%, transparent) .65px, transparent .65px);
+  background-size: 28px 28px;
+  opacity: .16;
+  animation: mesh-drift 48s linear infinite alternate;
+}
+
+.background-home-pipeline {
+  position: absolute;
+  top: 18%;
+  left: 0;
+  width: 100%;
+  height: 24%;
+  overflow: visible;
+  fill: var(--accent);
+  opacity: .18;
+}
+
+.background-home-pipeline path {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 1.1;
+  opacity: .55;
+  vector-effect: non-scaling-stroke;
+}
+
+.pipeline-step {
+  opacity: .52;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pipeline-pulse 7s ease-in-out infinite;
+}
+
+.pipeline-step--1 { animation-delay: .45s; }
+.pipeline-step--2 { animation-delay: .9s; }
+.pipeline-step--3 { animation-delay: 1.35s; }
+.pipeline-step--4 { animation-delay: 1.8s; }
+.pipeline-step--5 { animation-delay: 2.25s; }
+.pipeline-step--6 { animation-delay: 2.7s; }
+
+.background-workflow-map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.workflow-link {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: .22;
+  opacity: .1;
+  vector-effect: non-scaling-stroke;
+}
+
+.workflow-node {
+  fill: var(--surface);
+  stroke: var(--accent);
+  stroke-width: .2;
+  opacity: .12;
+  vector-effect: non-scaling-stroke;
+}
+
+.workflow-label {
+  fill: var(--text);
+  font: 1.35px ui-sans-serif, system-ui, sans-serif;
+  opacity: .1;
+}
+
+.workflow-traveller {
+  fill: var(--accent);
+  opacity: .1;
+  transform-box: view-box;
+  transform-origin: 0 0;
+  animation: workflow-travel 12s linear infinite;
+}
+
+.background-ribbon {
+  position: absolute;
+  width: 140vw;
+  height: 18vh;
+  border-radius: 50%;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 16%, var(--surface)), transparent);
+  filter: blur(48px);
+  opacity: .18;
+}
+
+.background-ribbon--one {
+  top: 16%;
+  left: -25%;
+  animation: ribbon-drift-one 36s ease-in-out infinite alternate;
+}
+
+.background-ribbon--two {
+  top: 48%;
+  left: -20%;
+  height: 14vh;
+  opacity: .12;
+  animation: ribbon-drift-two 31s ease-in-out infinite alternate;
+}
+
+.background-ribbon--three {
+  top: 72%;
+  left: -25%;
+  height: 12vh;
+  opacity: .1;
+  animation: ribbon-drift-three 40s ease-in-out infinite alternate;
+}
+
+.background-history-grid {
+  position: absolute;
+  inset: -200vh 0;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 48px 48px;
+  opacity: .16;
+}
+
+@keyframes home-glow-drift {
+  from { transform: translate3d(-1.5vw, 1vh, 0) scale(.98); }
+  to { transform: translate3d(2vw, -1.5vh, 0) scale(1.02); }
+}
+
+@keyframes mesh-drift {
+  from { transform: translate3d(-.5%, -.25%, 0); }
+  to { transform: translate3d(.5%, .25%, 0); }
+}
+
+@keyframes pipeline-pulse {
+  0%, 100% { opacity: .34; transform: scale(.85); }
+  50% { opacity: .8; transform: scale(1.25); }
+}
+
+@keyframes workflow-travel {
+  0% { opacity: 0; transform: translate(5vw, 50vh); }
+  3% { opacity: .1; }
+  10% { transform: translate(14vw, 35.6vh); }
+  20% { transform: translate(23vw, 28.4vh); }
+  30% { transform: translate(32vw, 28.4vh); }
+  40% { transform: translate(41vw, 37.5vh); }
+  50% { transform: translate(50vw, 50vh); }
+  60% { transform: translate(59vw, 64.4vh); }
+  70% { transform: translate(68vw, 71.6vh); }
+  80% { transform: translate(77vw, 71.6vh); }
+  90% { transform: translate(86vw, 64.4vh); }
+  97% { opacity: .1; }
+  100% { opacity: 0; transform: translate(95vw, 50vh); }
+}
+
+@keyframes ribbon-drift-one {
+  from { transform: translate3d(-3vw, -1vh, 0) rotate(-5deg); }
+  to { transform: translate3d(7vw, 3vh, 0) rotate(4deg); }
+}
+
+@keyframes ribbon-drift-two {
+  from { transform: translate3d(4vw, 2vh, 0) rotate(3deg); }
+  to { transform: translate3d(-7vw, -2vh, 0) rotate(-4deg); }
+}
+
+@keyframes ribbon-drift-three {
+  from { transform: translate3d(-2vw, 2vh, 0) rotate(-3deg); }
+  to { transform: translate3d(6vw, -2vh, 0) rotate(5deg); }
+}
+
+@media (max-width: 640px), (pointer: coarse), (hover: none) {
+  .background-video { display: none; }
+  .cinematic-depth-grid { display: none; }
+
+  .background-animated,
+  .pipeline-step {
+    animation: none !important;
+  }
+
+  .background-ribbon { filter: none; }
+  .workflow-traveller { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .background-video { display: none; }
+  .cinematic-depth-grid { display: none; }
+
+  .background-animated,
+  .pipeline-step {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .workflow-traveller { display: none; }
+}
+
+.background-layer[data-static="true"] .background-animated,
+.background-layer[data-static="true"] .pipeline-step {
+  animation: none !important;
+  transform: none !important;
+}
+
+.background-layer[data-hidden="true"] .background-animated,
+.background-layer[data-hidden="true"] .pipeline-step,
+.background-layer[data-hidden="true"] .cinematic-depth-grid {
+  animation-play-state: paused !important;
+}
+
+.background-layer[data-static="true"] .background-ribbon { filter: none; }
+.background-layer[data-static="true"] .background-video { display: none; }
+.background-layer[data-static="true"] .cinematic-depth-grid { display: none; }
+.background-layer[data-static="true"] .workflow-traveller { display: none; }

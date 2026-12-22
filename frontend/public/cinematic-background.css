@@ -1,0 +1,47 @@
+.cinematic-video {
+  transform-origin: center;
+  animation: cinematic-camera-drift 44s ease-in-out infinite alternate;
+}
+
+.cinematic-video-tint {
+  background:
+    radial-gradient(ellipse at 50% 42%, color-mix(in srgb, var(--accent) 4%, transparent), transparent 58%),
+    linear-gradient(180deg, color-mix(in srgb, var(--bg-canvas) 24%, transparent), color-mix(in srgb, var(--bg-canvas) 32%, transparent));
+}
+
+.cinematic-depth-grid {
+  position: absolute;
+  right: -20%;
+  bottom: -46%;
+  left: -20%;
+  height: 90%;
+  transform-origin: center bottom;
+  transform: perspective(900px) rotateX(58deg) translateY(2%);
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--accent) 20%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--accent) 20%, transparent) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(to bottom, transparent 0%, black 34%, black 76%, transparent 100%);
+  opacity: .16;
+  animation: cinematic-grid-drift 52s ease-in-out infinite alternate;
+}
+
+@keyframes cinematic-camera-drift {
+  from { transform: perspective(1500px) scale(1.13) rotateX(.7deg) rotateY(-.8deg) translate3d(-.35%, .2%, 0); }
+  to { transform: perspective(1500px) scale(1.18) rotateX(-.55deg) rotateY(.8deg) translate3d(.35%, -.2%, 0); }
+}
+
+@keyframes cinematic-grid-drift {
+  from { transform: perspective(900px) rotateX(56deg) translateY(2%) scale(1); }
+  to { transform: perspective(900px) rotateX(60deg) translateY(-3%) scale(1.04); }
+}
+
+@media (max-width: 640px), (pointer: coarse), (hover: none), (prefers-reduced-motion: reduce) {
+  .cinematic-video,
+  .cinematic-depth-grid {
+    animation: none !important;
+  }
+
+  .cinematic-video { transform: none; }
+  .cinematic-depth-grid { display: none; }
+}
