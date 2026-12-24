@@ -1,8 +1,11 @@
+import logging
 import smtplib
 import ssl
 from email.message import EmailMessage
 
 from .config import settings
+
+logger = logging.getLogger(__name__)
 
 
 class EmailDeliveryError(RuntimeError):
@@ -25,8 +28,9 @@ def send_email(message: EmailMessage) -> None:
         with server_factory() as server:
             if not settings.smtp_use_ssl and settings.smtp_use_tls:
                 server.starttls(context=context)
-            if settings.smtp_username:
+            if settings.smtp_username and settings.smtp_password:
                 server.login(settings.smtp_username, settings.smtp_password)
             server.send_message(message)
     except (OSError, smtplib.SMTPException) as exc:
+        logger.exception("Transactional email delivery failed")
         raise EmailDeliveryError("Transactional email delivery failed.") from exc
