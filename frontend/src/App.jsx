@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { downloadTaskPdf } from "./pdfReport.js";
+import { createTaskPdfBlob, downloadTaskPdf } from "./pdfReport.js";
 import BackgroundLayer from "./BackgroundLayer.jsx";
-import GlassSurface, { GlassRefractionDefinitions } from "./GlassSurface.jsx";
+import GlassSurface, { LiquidGlassSvgDefs } from "./GlassSurface.jsx";
 
 function getApiBase() {
   const pageHost = window.location.hostname;
@@ -19,8 +19,8 @@ function getApiBase() {
 const API = getApiBase();
 const BACKGROUND_VIDEO_KEY = "bizagent-background-video";
 const BACKGROUND_VIDEOS = {
-  original: { label: "Original", src: "/bizagent-background.mp4" },
-  alternate: { label: "Alternate", src: "/bizagent-background-alternate.mp4" },
+  original: { label: "Background 1", src: "/bizagent-background.mp4" },
+  alternate: { label: "Background 2", src: "/bizagent-background-alternate.mp4" },
 };
 const THEME_OPTIONS = [
   { value: "cloud", label: "Cloud" },
@@ -228,11 +228,26 @@ export default function App() {
   async function approveTask() {
     if (!task) return;
     setError("");
+    if (!task.contact_email) {
+      setError("Add Contact details → Email when creating the workflow to receive its approved PDF report.");
+      return;
+    }
     try {
-      const response = await fetch(`${API}/api/tasks/${task.task_id}/approve`, { method: "POST" });
+      const pdf = await createTaskPdfBlob(task);
+      const response = await fetch(`${API}/api/tasks/${task.task_id}/approve`, {
+        method: "POST",
+        headers: { "Content-Type": "application/pdf" },
+        body: pdf,
+      });
       const data = await response.json();
       if (!response.ok) throw new Error(data.detail || "Approval failed");
-      setTask((old) => ({ ...old, approved: true, status: "approved" }));
+      setTask((old) => ({
+        ...old,
+        approved: true,
+        status: "approved",
+        approval_email_sent: data.approval_email_sent,
+        approval_email_to: data.approval_email_to,
+      }));
       await loadHistory();
     } catch (err) {
       setError(err.message);
@@ -316,8 +331,12 @@ export default function App() {
 
   return (
     <div className="app-shell">
-      <BackgroundLayer page={activePage} videoSrc={BACKGROUND_VIDEOS[backgroundVideoId].src} />
-      <GlassRefractionDefinitions />
+      <BackgroundLayer
+        page={activePage}
+        videoSrc={BACKGROUND_VIDEOS[backgroundVideoId].src}
+        videoVariant={backgroundVideoId}
+      />
+      <LiquidGlassSvgDefs />
       <header className="top-navigation">
         <div className="brand">
           <div className="brand-mark" aria-hidden="true">
@@ -507,7 +526,7 @@ export default function App() {
                   <label>Phone<input name="contact_phone" type="tel" autoComplete="tel" placeholder="Phone number" value={form.contact_phone} onChange={(e) => update("contact_phone", e.target.value)} maxLength="32" /></label>
                   <label>Email<input name="contact_email" type="email" autoComplete="email" placeholder="you@example.com" value={form.contact_email} onChange={(e) => update("contact_email", e.target.value)} maxLength="254" /></label>
                 </div>
-                <p className="contact-fields-note">These details are saved with the task and shared with the agents for relevant drafts.</p>
+                <p className="contact-fields-note">These details are saved with the task and shared with the agents for relevant drafts. Email is required to receive the approved PDF report.</p>
               </fieldset>
               <label>Expected output</label>
               <select value={form.expected_output} onChange={(e) => update("expected_output", e.target.value)}>
@@ -595,7 +614,12 @@ export default function App() {
                 </div>
                 {(task.status === "awaiting_approval" || task.approved) && (
                   <div className="approval-bar">
-                    <div><strong>Human review</strong><p>Confirm that you have reviewed the generated content.</p></div>
+                    <div>
+                      <strong>Human review</strong>
+                      <p>{task.approval_email_sent
+                        ? `Approved PDF emailed to ${task.approval_email_to}.`
+                        : "Confirm that you have reviewed the generated content."}</p>
+                    </div>
                     <button className="approve-btn" onClick={approveTask} disabled={task.approved || task.status !== "awaiting_approval"}>
                       {task.approved ? "Review recorded ✓" : "Approve reviewed work"}
                     </button>

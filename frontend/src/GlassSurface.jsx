@@ -119,11 +119,11 @@ export function useGlassMotion(maxTilt = 2.5) {
   return surfaceRef;
 }
 
-export function GlassRefractionDefinitions() {
+export function LiquidGlassSvgDefs() {
   return (
     <svg className="glass-filter-defs" aria-hidden="true" focusable="false">
       <defs>
-        <filter id="bizagent-glass-refraction" x="-10%" y="-10%" width="120%" height="120%">
+        <filter id="liquid-glass-filter" x="-10%" y="-10%" width="120%" height="120%">
           <feTurbulence
             type="fractalNoise"
             baseFrequency="0.012"
@@ -144,6 +144,8 @@ export function GlassRefractionDefinitions() {
   );
 }
 
+export const GlassRefractionDefinitions = LiquidGlassSvgDefs;
+
 export default function GlassSurface({
   as: Element = "div",
   className = "",
@@ -158,7 +160,7 @@ export default function GlassSurface({
     <Element
       {...props}
       ref={surfaceRef}
-      className={`glass-surface glass-surface--${variant} ${className}`.trim()}
+      className={`glass-surface liquid-glass glass-surface--${variant} ${className}`.trim()}
     >
       <span className="glass-surface__sheen" aria-hidden="true" />
       {children}

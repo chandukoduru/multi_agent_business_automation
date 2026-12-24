@@ -17,6 +17,7 @@ if (backgroundSource) {
 const staticMotionQuery = window.matchMedia(
   "(prefers-reduced-motion: reduce), (max-width: 640px), (pointer: coarse), (hover: none)"
 );
+const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 const lowCoreCount = navigator.hardwareConcurrency > 0 && navigator.hardwareConcurrency <= 4;
 const lowMemory = typeof navigator.deviceMemory === "number" && navigator.deviceMemory <= 4;
 if (backgroundVideo) {
@@ -25,7 +26,7 @@ if (backgroundVideo) {
     backgroundScene.dataset.hidden = String(document.hidden);
     const staticMotion = staticMotionQuery.matches || lowCoreCount || lowMemory;
     backgroundScene.dataset.static = String(staticMotion);
-    if (document.hidden || staticMotion) {
+    if (document.hidden || reducedMotionQuery.matches) {
       backgroundVideo.pause();
       return;
     }
@@ -38,6 +39,7 @@ if (backgroundVideo) {
   syncVideoPlayback();
   document.addEventListener("visibilitychange", syncVideoPlayback);
   staticMotionQuery.addEventListener("change", syncVideoPlayback);
+  reducedMotionQuery.addEventListener("change", syncVideoPlayback);
 }
 const authSurface = document.querySelector(".auth-card-surface");
 const authMotionQuery = window.matchMedia(

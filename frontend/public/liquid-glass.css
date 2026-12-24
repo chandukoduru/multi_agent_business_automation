@@ -1,0 +1,381 @@
+:root {
+  --glass-bg: color-mix(in srgb, var(--glass-cool, #55c6d4) 15%, rgba(9, 24, 34, .72));
+  --glass-bg-strong: color-mix(in srgb, var(--glass-cool, #55c6d4) 21%, rgba(8, 20, 31, .86));
+  --glass-border: rgba(185, 245, 242, .28);
+  --glass-highlight: rgba(255, 255, 255, .32);
+  --glass-shadow: rgba(2, 12, 22, .38);
+  --liquid-glass-blur: 22px;
+  --liquid-glass-saturation: 165%;
+}
+
+html[data-color-mode="light"] {
+  --glass-bg: color-mix(in srgb, var(--glass-cool, #55c6d4) 9%, rgba(244, 252, 253, .78));
+  --glass-bg-strong: color-mix(in srgb, var(--glass-cool, #55c6d4) 13%, rgba(248, 253, 255, .9));
+  --glass-border: rgba(255, 255, 255, .72);
+  --glass-highlight: rgba(255, 255, 255, .82);
+  --glass-shadow: rgba(21, 54, 66, .16);
+}
+
+.liquid-glass {
+  border-color: var(--glass-border);
+  background:
+    radial-gradient(ellipse at 12% 0%, color-mix(in srgb, var(--glass-cool, #55c6d4) 16%, transparent), transparent 54%),
+    linear-gradient(145deg, color-mix(in srgb, var(--glass-bg) 94%, transparent), color-mix(in srgb, var(--glass-bg-strong) 86%, transparent));
+  box-shadow:
+    0 18px 46px var(--glass-shadow),
+    inset 0 1px 0 var(--glass-highlight);
+  -webkit-backdrop-filter: blur(var(--liquid-glass-blur)) saturate(var(--liquid-glass-saturation)) contrast(108%);
+  backdrop-filter: blur(var(--liquid-glass-blur)) saturate(var(--liquid-glass-saturation)) contrast(108%);
+}
+
+html[data-theme] .app-shell .top-navigation {
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--glass-bg-strong) 94%, transparent), color-mix(in srgb, var(--glass-bg) 88%, transparent));
+}
+
+.liquid-glass::before {
+  background:
+    linear-gradient(135deg, rgba(226, 255, 255, .62), transparent 38%, color-mix(in srgb, var(--glass-cool, #55c6d4) 24%, transparent));
+}
+
+.liquid-glass::after {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, .17), transparent 62%),
+    linear-gradient(112deg, transparent 43%, rgba(255, 255, 255, .12) 49%, color-mix(in srgb, var(--glass-cool, #55c6d4) 12%, transparent) 52%, transparent 59%);
+}
+
+.liquid-glass-refract {
+  filter: url("#liquid-glass-filter");
+}
+
+.liquid-glass-pill {
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--glass-bg-strong) 86%, transparent);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 6px 18px var(--glass-shadow);
+  -webkit-backdrop-filter: blur(14px) saturate(155%);
+  backdrop-filter: blur(14px) saturate(155%);
+}
+
+.app-shell {
+  position: relative;
+  isolation: isolate;
+}
+
+.app-shell::before {
+  position: fixed;
+  z-index: 1;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 14% 22%, color-mix(in srgb, var(--glass-cool) 16%, transparent), transparent 42%),
+    radial-gradient(ellipse at 84% 64%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 46%);
+  content: "";
+  pointer-events: none;
+}
+
+.top-navigation,
+.main {
+  position: relative;
+  z-index: 2;
+}
+
+.app-shell .main {
+  position: relative;
+  z-index: 2;
+}
+
+.app-shell .top-navigation {
+  width: min(100% - 40px, 1680px);
+  height: auto;
+  min-height: 76px;
+  margin: 14px auto 0;
+  overflow: visible;
+  border: 1px solid var(--glass-border);
+  border-radius: 22px;
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--glass-bg-strong) 94%, transparent), color-mix(in srgb, var(--glass-bg) 88%, transparent));
+  box-shadow: 0 18px 48px var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);
+  -webkit-backdrop-filter: blur(var(--liquid-glass-blur)) saturate(var(--liquid-glass-saturation)) contrast(108%);
+  backdrop-filter: blur(var(--liquid-glass-blur)) saturate(var(--liquid-glass-saturation)) contrast(108%);
+}
+
+.app-shell .top-navigation::before {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, .12), transparent 72%);
+  content: "";
+  pointer-events: none;
+}
+
+.app-shell .top-navigation > * {
+  position: relative;
+  z-index: 1;
+}
+
+.app-shell .nav-item {
+  color: color-mix(in srgb, var(--text) 70%, var(--text-muted));
+}
+
+.app-shell .nav-item.active {
+  border-color: color-mix(in srgb, var(--glass-cool) 54%, transparent);
+  background: color-mix(in srgb, var(--glass-cool) 20%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 4px 18px color-mix(in srgb, var(--glass-cool) 13%, transparent);
+  color: var(--text);
+}
+
+.app-shell .nav-item:hover,
+.app-shell .nav-item:focus-visible {
+  border-color: var(--glass-border);
+  background: color-mix(in srgb, var(--glass-cool) 14%, transparent);
+  color: var(--text);
+}
+
+.theme-switcher select,
+.background-switcher select,
+.mode-switcher select {
+  border-color: var(--glass-border);
+  background-color: color-mix(in srgb, var(--glass-bg-strong) 90%, transparent);
+  color: var(--text);
+}
+
+.profile-menu {
+  position: relative;
+  z-index: 30;
+}
+
+.app-shell .profile-panel {
+  z-index: 40;
+  border-color: var(--glass-border);
+  background: var(--glass-bg-strong);
+  box-shadow: 0 20px 54px var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);
+  -webkit-backdrop-filter: blur(var(--liquid-glass-blur)) saturate(var(--liquid-glass-saturation));
+  backdrop-filter: blur(var(--liquid-glass-blur)) saturate(var(--liquid-glass-saturation));
+}
+
+.glass-surface.liquid-glass {
+  border-color: var(--glass-border);
+  background:
+    radial-gradient(ellipse at 12% 0%, color-mix(in srgb, var(--glass-cool, #55c6d4) 16%, transparent), transparent 54%),
+    linear-gradient(145deg, color-mix(in srgb, var(--glass-bg) 94%, transparent), color-mix(in srgb, var(--glass-bg-strong) 86%, transparent));
+  box-shadow: 0 18px 46px var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);
+  -webkit-backdrop-filter: blur(var(--liquid-glass-blur)) saturate(var(--liquid-glass-saturation)) contrast(108%);
+  backdrop-filter: blur(var(--liquid-glass-blur)) saturate(var(--liquid-glass-saturation)) contrast(108%);
+}
+
+.glass-surface.liquid-glass::before {
+  background: linear-gradient(135deg, rgba(226, 255, 255, .62), transparent 38%, color-mix(in srgb, var(--glass-cool, #55c6d4) 24%, transparent));
+}
+
+.glass-surface.liquid-glass::after {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, .17), transparent 62%),
+    linear-gradient(112deg, transparent 43%, rgba(255, 255, 255, .12) 49%, color-mix(in srgb, var(--glass-cool, #55c6d4) 12%, transparent) 52%, transparent 59%);
+}
+
+.project-overview.liquid-glass,
+.topbar.liquid-glass,
+.panel.liquid-glass,
+.metric-card.liquid-glass,
+.about-agent.liquid-glass,
+.history-item.liquid-glass,
+.history-kpi.liquid-glass {
+  color: var(--text);
+}
+
+.topbar .status-pill,
+.step-tag,
+.live-tag,
+.result-status {
+  border-color: var(--glass-border);
+  background: color-mix(in srgb, var(--glass-bg-strong) 78%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16);
+}
+
+.project-overview .overview-copy > p,
+.project-overview .overview-purpose strong,
+.project-overview .overview-purpose span:last-child,
+.project-overview .flow-steps li small,
+.project-overview .overview-subheading strong,
+.project-overview .overview-subheading > span,
+.project-overview .flow-note {
+  color: color-mix(in srgb, var(--text) 78%, var(--text-muted));
+}
+
+.project-overview .overview-purpose,
+.project-overview .overview-flow,
+.project-overview .specialist-strip,
+.project-overview .quick-starters {
+  border-color: color-mix(in srgb, var(--glass-border) 76%, transparent);
+  background: color-mix(in srgb, var(--glass-bg) 64%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .15);
+  -webkit-backdrop-filter: blur(12px) saturate(145%);
+  backdrop-filter: blur(12px) saturate(145%);
+}
+
+.project-overview .flow-steps li,
+.project-overview .specialist-chip,
+.project-overview .starter-list button,
+.metric-card,
+.about-agent,
+.history-kpi {
+  border-color: color-mix(in srgb, var(--glass-border) 80%, transparent);
+  background: color-mix(in srgb, var(--glass-bg-strong) 70%, transparent);
+  color: var(--text);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .15), 0 8px 22px var(--glass-shadow);
+}
+
+.project-overview .flow-steps li:hover,
+.project-overview .specialist-chip:hover,
+.project-overview .starter-list button:hover,
+.metric-card:hover,
+.about-agent:hover {
+  border-color: color-mix(in srgb, var(--glass-cool) 58%, var(--glass-border));
+  background: color-mix(in srgb, var(--glass-cool) 19%, var(--glass-bg-strong));
+}
+
+.metric-label,
+.metric-card small {
+  color: var(--text-muted);
+}
+
+.metric-card strong {
+  color: var(--text);
+}
+
+.flow-note {
+  border-color: color-mix(in srgb, var(--glass-border) 72%, transparent);
+  background: color-mix(in srgb, var(--glass-bg) 48%, transparent);
+  color: color-mix(in srgb, var(--text) 76%, var(--text-muted));
+}
+
+.main > footer {
+  color: color-mix(in srgb, var(--text) 68%, var(--text-muted));
+}
+
+html[data-color-mode="light"] .app-shell .top-navigation,
+html[data-color-mode="light"] .glass-surface.liquid-glass {
+  color: #183241;
+}
+
+html[data-color-mode="light"] .app-shell .top-navigation .brand-title,
+html[data-color-mode="light"] .nav-item,
+html[data-color-mode="light"] .metric-card strong,
+html[data-color-mode="light"] .metric-label {
+  color: #183241;
+}
+
+.auth-card-surface {
+  border-color: var(--glass-border);
+  background:
+    radial-gradient(ellipse at 8% 0%, color-mix(in srgb, var(--glass-cool) 17%, transparent), transparent 56%),
+    linear-gradient(145deg, color-mix(in srgb, var(--glass-bg) 96%, transparent), color-mix(in srgb, var(--glass-bg-strong) 88%, transparent));
+  box-shadow: 0 28px 76px var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);
+  -webkit-backdrop-filter: blur(var(--liquid-glass-blur)) saturate(var(--liquid-glass-saturation)) contrast(108%);
+  backdrop-filter: blur(var(--liquid-glass-blur)) saturate(var(--liquid-glass-saturation)) contrast(108%);
+}
+
+.input-shell {
+  border-color: color-mix(in srgb, var(--glass-border) 82%, transparent);
+  background: color-mix(in srgb, var(--bg-canvas) 58%, var(--glass-cool) 8%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), inset 0 8px 22px rgba(0, 8, 18, .12);
+}
+
+.input-shell:focus-within {
+  border-color: color-mix(in srgb, var(--glass-cool) 78%, white);
+  background: color-mix(in srgb, var(--bg-canvas) 74%, var(--glass-cool) 8%);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--glass-cool) 18%, transparent), inset 0 1px 0 rgba(255, 255, 255, .15);
+}
+
+.primary-button {
+  border-color: color-mix(in srgb, var(--glass-cool) 46%, white);
+  background: linear-gradient(115deg, color-mix(in srgb, var(--accent) 82%, var(--glass-cool)), var(--accent));
+  color: var(--accent-ink);
+  box-shadow: 0 10px 26px color-mix(in srgb, var(--glass-cool) 20%, transparent), inset 0 1px 0 rgba(255, 255, 255, .38);
+}
+
+.auth-mode-toggle,
+.auth-mode-button.is-selected {
+  border-color: var(--glass-border);
+  background: color-mix(in srgb, var(--glass-bg-strong) 72%, transparent);
+}
+
+.auth-mode-button.is-selected {
+  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 4px 14px var(--glass-shadow);
+}
+
+.liquid-glass-pill,
+.topbar .status-pill {
+  border-radius: 999px;
+}
+
+@media (max-width: 1023px) {
+  .app-shell .top-navigation {
+    width: min(100% - 28px, 1680px);
+  }
+}
+
+@media (max-width: 767px) {
+  .app-shell .top-navigation {
+    width: calc(100% - 20px);
+    margin-top: 10px;
+    border-radius: 18px;
+  }
+
+  .visual-switchers {
+    justify-self: stretch;
+  }
+
+  .side-nav {
+    overflow-y: visible;
+  }
+
+  .project-overview .flow-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .metrics-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  }
+
+  .liquid-glass,
+  .top-navigation,
+  .auth-card-surface {
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    backdrop-filter: blur(16px) saturate(150%);
+  }
+}
+
+@media (max-width: 420px) {
+  .app-shell .top-navigation {
+    width: calc(100% - 14px);
+    padding: 10px;
+  }
+
+  .nav-item {
+    min-height: 42px;
+    height: 42px;
+    padding: 0 11px;
+  }
+
+  .project-overview .flow-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project-overview .flow-steps li {
+    min-height: 70px;
+  }
+
+  .auth-card-surface {
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-shell::before {
+    background:
+      radial-gradient(ellipse at 14% 22%, color-mix(in srgb, var(--glass-cool) 12%, transparent), transparent 42%),
+      radial-gradient(ellipse at 84% 64%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 46%);
+  }
+}

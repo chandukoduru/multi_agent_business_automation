@@ -3,8 +3,6 @@ import hashlib
 import hmac
 import re
 import secrets
-import smtplib
-import ssl
 import time
 from email.message import EmailMessage
 from typing import Literal
@@ -15,6 +13,7 @@ from pydantic import BaseModel, Field, field_validator
 
 from . import auth_storage
 from .config import settings
+from .email_delivery import send_email
 
 
 router = APIRouter(prefix="/api/auth", tags=["authentication"])
@@ -250,24 +249,7 @@ def _send_code(email: str, code: str) -> None:
         f"Your BizAgent verification code is {code}.\n\n"
         "It expires in 10 minutes. If you did not request this code, you can ignore this email."
     )
-
-    context = ssl.create_default_context()
-    if settings.smtp_use_ssl:
-        server_factory = lambda: smtplib.SMTP_SSL(
-            settings.smtp_host, settings.smtp_port, timeout=10, context=context
-        )
-    else:
-        server_factory = lambda: smtplib.SMTP(settings.smtp_host, settings.smtp_port, timeout=10)
-
-    try:
-        with server_factory() as server:
-            if not settings.smtp_use_ssl and settings.smtp_use_tls:
-                server.starttls(context=context)
-            if settings.smtp_username:
-                server.login(settings.smtp_username, settings.smtp_password)
-            server.send_message(message)
-    except (OSError, smtplib.SMTPException) as exc:
-        raise RuntimeError("Transactional email delivery failed.") from exc
+    send_email(message)
 
 
 def _store_challenge(

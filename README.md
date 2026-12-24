@@ -15,7 +15,7 @@ A user submits one business task. A LangGraph workflow runs four specialized age
 3. Communication agent — drafts (but never sends) a message.
 4. Reporting agent — compiles a final report.
 
-The workflow pauses at a human-approval gate. Approval only records that a person reviewed the generated work; this starter does **not** send emails, spend money, contact customers, or perform other external actions.
+The workflow pauses at a human-approval gate. After approval, BizAgent emails the generated PDF report to the address in **Contact details → Email**. Approval requires that recipient address and succeeds only if the report email is delivered. The system does not spend money or perform other external actions.
 
 After the workflow generates its results, download a PDF report containing the task details and outputs from all four agents.
 
@@ -31,7 +31,7 @@ After the workflow generates its results, download a PDF report containing the t
 
 Sign-up verifies the email with a one-time code and lets the user create a 12-128 character password. Users can sign in with that password or choose email-code sign-in. Passwords are stored as scrypt hashes.
 
-To deliver email codes, configure `OTP_PEPPER` with a random secret of at least 32 characters and set the `SMTP_*` values in `backend/.env` (see `backend/.env.example`). Keep these secrets private.
+To deliver email codes and approved PDF reports, configure `OTP_PEPPER` with a random secret of at least 32 characters and set the `SMTP_*` values in `backend/.env` (see `backend/.env.example`). For Gmail, use `smtp.gmail.com` on port `587` with TLS, set `SMTP_USERNAME` and `SMTP_FROM_EMAIL` to the sender account, and use a Google App Password for `SMTP_PASSWORD`. Keep the app password private and never commit it.
 
 ## 1. Requirements
 

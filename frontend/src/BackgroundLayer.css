@@ -15,9 +15,13 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: .56;
+  opacity: .70;
   background: transparent;
   mix-blend-mode: normal;
+}
+
+.background-layer[data-video-variant="alternate"] .background-video {
+  opacity: .32;
 }
 
 .background-video-tint { position: absolute; inset: 0; }
@@ -217,7 +221,6 @@
 }
 
 @media (max-width: 640px), (pointer: coarse), (hover: none) {
-  .background-video { display: none; }
   .cinematic-depth-grid { display: none; }
 
   .background-animated,
@@ -255,6 +258,5 @@
 }
 
 .background-layer[data-static="true"] .background-ribbon { filter: none; }
-.background-layer[data-static="true"] .background-video { display: none; }
 .background-layer[data-static="true"] .cinematic-depth-grid { display: none; }
 .background-layer[data-static="true"] .workflow-traveller { display: none; }

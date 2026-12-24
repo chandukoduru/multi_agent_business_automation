@@ -44,7 +44,6 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   object-fit: cover;
   opacity: .56;
 }
-.ambient-scene[data-static="true"] .ambient-video,
 .ambient-scene[data-static="true"] .cinematic-depth-grid { display: none; }
 .ambient-video-tint { position: absolute; inset: 0; }
 .ambient-focus-halo {
@@ -446,7 +445,7 @@ h1:focus { outline: 2px solid var(--accent); outline-offset: 5px; border-radius:
 }
 
 @media (max-width: 640px), (pointer: coarse), (hover: none) {
-  .ambient-video,.cinematic-depth-grid { display: none; }
+  .cinematic-depth-grid { display: none; }
   .auth-card-surface { transform: none; }
   .auth-card-surface::after { opacity: .12; animation: none; }
 }

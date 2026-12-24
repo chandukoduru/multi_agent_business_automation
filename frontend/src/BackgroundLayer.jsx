@@ -1,6 +1,10 @@
 import React, { useEffect, useRef, useState } from "react";
 import "./BackgroundLayer.css";
 
+function prefersReducedMotion() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
 function prefersStaticMotion() {
   const staticMedia = window.matchMedia(
     "(prefers-reduced-motion: reduce), (max-width: 640px), (pointer: coarse), (hover: none)"
@@ -61,18 +65,31 @@ function PageArtwork({ page }) {
   return null;
 }
 
-export default function BackgroundLayer({ page, videoSrc = "/bizagent-background.mp4" }) {
+export default function BackgroundLayer({
+  page,
+  videoSrc = "/bizagent-background.mp4",
+  videoVariant = "original",
+}) {
   const historyGridRef = useRef(null);
   const videoRef = useRef(null);
   const [staticMotion, setStaticMotion] = useState(prefersStaticMotion);
+  const [reducedMotion, setReducedMotion] = useState(prefersReducedMotion);
 
   useEffect(() => {
     const motionQuery = window.matchMedia(
       "(prefers-reduced-motion: reduce), (max-width: 640px), (pointer: coarse), (hover: none)"
     );
-    const updateMotionMode = () => setStaticMotion(prefersStaticMotion());
+    const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updateMotionMode = () => {
+      setStaticMotion(prefersStaticMotion());
+      setReducedMotion(reducedMotionQuery.matches);
+    };
     motionQuery.addEventListener("change", updateMotionMode);
-    return () => motionQuery.removeEventListener("change", updateMotionMode);
+    reducedMotionQuery.addEventListener("change", updateMotionMode);
+    return () => {
+      motionQuery.removeEventListener("change", updateMotionMode);
+      reducedMotionQuery.removeEventListener("change", updateMotionMode);
+    };
   }, []);
 
   useEffect(() => {
@@ -82,7 +99,7 @@ export default function BackgroundLayer({ page, videoSrc = "/bizagent-background
     const syncPlayback = () => {
       const layer = video.closest(".background-layer");
       if (layer) layer.dataset.hidden = String(document.hidden);
-      if (staticMotion || document.hidden) {
+      if (reducedMotion || document.hidden) {
         video.pause();
         return;
       }
@@ -98,7 +115,7 @@ export default function BackgroundLayer({ page, videoSrc = "/bizagent-background
       document.removeEventListener("visibilitychange", syncPlayback);
       video.pause();
     };
-  }, [staticMotion, videoSrc]);
+  }, [reducedMotion, videoSrc]);
 
   useEffect(() => {
     if (page !== "history" || prefersStaticMotion()) return undefined;
@@ -136,17 +153,18 @@ export default function BackgroundLayer({ page, videoSrc = "/bizagent-background
     <div
       className={`background-layer background-layer--${page}`}
       data-static={staticMotion ? "true" : undefined}
+      data-video-variant={videoVariant}
       aria-hidden="true"
     >
       <video
         className="background-video"
         ref={videoRef}
         src={videoSrc}
-        autoPlay={!staticMotion}
+        autoPlay={!reducedMotion}
         muted
         loop
         playsInline
-        preload={staticMotion ? "none" : "metadata"}
+        preload={reducedMotion ? "none" : "metadata"}
       />
       <div className="background-video-tint cinematic-video-tint" />
       <div className="cinematic-depth-grid" />

@@ -132,7 +132,7 @@ html[data-color-mode="dark"] {
 }
 
 .glass-surface--large > .glass-surface__sheen {
-  filter: url("#bizagent-glass-refraction");
+  filter: url("#liquid-glass-filter");
 }
 
 .glass-surface[data-glass-active="true"] > .glass-surface__sheen {

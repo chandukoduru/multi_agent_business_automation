@@ -474,6 +474,17 @@ export async function createTaskPdfDocument(task) {
   return pdfMake.createPdf(createReportDefinition(task));
 }
 
+export async function createTaskPdfBlob(task) {
+  const pdf = await createTaskPdfDocument(task);
+  return new Promise((resolve, reject) => {
+    try {
+      pdf.getBlob(resolve);
+    } catch (error) {
+      reject(error);
+    }
+  });
+}
+
 export async function downloadTaskPdf(task) {
   const pdf = await createTaskPdfDocument(task);
   const filename = (task.task || "business-task")
