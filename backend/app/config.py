@@ -10,7 +10,7 @@ class Settings(BaseSettings):
     firebase_collection: str = "business_tasks"
     backend_cors_origins: str = "http://127.0.0.1:5173,http://localhost:5173"
     otp_pepper: str = ""
-    auth_database_path: str = ""
+    auth_database_path: str = "/tmp/bizagent-auth.sqlite3"
     smtp_host: str = ""
     smtp_port: int = 587
     smtp_username: str = ""

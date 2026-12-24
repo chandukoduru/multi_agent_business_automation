@@ -8,7 +8,7 @@
   --liquid-glass-saturation: 165%;
 }
 
-html[data-color-mode="light"] {
+html[data-mode="light"] {
   --glass-bg: color-mix(in srgb, var(--glass-cool, #55c6d4) 9%, rgba(244, 252, 253, .78));
   --glass-bg-strong: color-mix(in srgb, var(--glass-cool, #55c6d4) 13%, rgba(248, 253, 255, .9));
   --glass-border: rgba(255, 255, 255, .72);
@@ -135,8 +135,20 @@ html[data-theme] .app-shell .top-navigation {
 .background-switcher select,
 .mode-switcher select {
   border-color: var(--glass-border);
-  background-color: color-mix(in srgb, var(--glass-bg-strong) 90%, transparent);
-  color: var(--text);
+  background-color: var(--glass-surface);
+  color: var(--glass-text);
+  color-scheme: light dark;
+}
+
+select,
+select option {
+  color: var(--glass-text);
+  background-color: var(--glass-surface);
+}
+
+select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .profile-menu {
@@ -147,7 +159,8 @@ html[data-theme] .app-shell .top-navigation {
 .app-shell .profile-panel {
   z-index: 40;
   border-color: var(--glass-border);
-  background: var(--glass-bg-strong);
+  background: var(--popover-bg);
+  color: var(--glass-text);
   box-shadow: 0 20px 54px var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);
   -webkit-backdrop-filter: blur(var(--liquid-glass-blur)) saturate(var(--liquid-glass-saturation));
   backdrop-filter: blur(var(--liquid-glass-blur)) saturate(var(--liquid-glass-saturation));
@@ -180,7 +193,7 @@ html[data-theme] .app-shell .top-navigation {
 .about-agent.liquid-glass,
 .history-item.liquid-glass,
 .history-kpi.liquid-glass {
-  color: var(--text);
+  color: var(--glass-text);
 }
 
 .topbar .status-pill,
@@ -207,10 +220,10 @@ html[data-theme] .app-shell .top-navigation {
 .project-overview .specialist-strip,
 .project-overview .quick-starters {
   border-color: color-mix(in srgb, var(--glass-border) 76%, transparent);
-  background: color-mix(in srgb, var(--glass-bg) 64%, transparent);
+  background: var(--card-subtle);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .15);
-  -webkit-backdrop-filter: blur(12px) saturate(145%);
-  backdrop-filter: blur(12px) saturate(145%);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 .project-overview .flow-steps li,
@@ -219,9 +232,9 @@ html[data-theme] .app-shell .top-navigation {
 .metric-card,
 .about-agent,
 .history-kpi {
-  border-color: color-mix(in srgb, var(--glass-border) 80%, transparent);
-  background: color-mix(in srgb, var(--glass-bg-strong) 70%, transparent);
-  color: var(--text);
+  border: 1px solid var(--card-border);
+  background: var(--card-bg);
+  color: var(--text-main);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .15), 0 8px 22px var(--glass-shadow);
 }
 
@@ -236,11 +249,35 @@ html[data-theme] .app-shell .top-navigation {
 
 .metric-label,
 .metric-card small {
-  color: var(--text-muted);
+  color: var(--glass-muted);
 }
 
 .metric-card strong {
-  color: var(--text);
+  color: var(--glass-text);
+}
+
+.app-shell .top-navigation,
+.app-shell .top-navigation .brand-title,
+.app-shell .top-navigation .nav-item,
+.app-shell .profile-panel,
+.app-shell .profile-panel strong,
+.app-shell .profile-panel span,
+.glass-surface.liquid-glass,
+.glass-surface.liquid-glass h1,
+.glass-surface.liquid-glass h2,
+.glass-surface.liquid-glass h3,
+.glass-surface.liquid-glass strong,
+.glass-surface.liquid-glass summary {
+  color: var(--glass-text);
+}
+
+.app-shell .top-navigation .brand-subtitle,
+.app-shell .top-navigation .visual-switchers label > span,
+.app-shell .profile-details > span,
+.glass-surface.liquid-glass .muted,
+.glass-surface.liquid-glass small,
+.glass-surface.liquid-glass .eyebrow {
+  color: var(--glass-muted);
 }
 
 .flow-note {
@@ -253,16 +290,94 @@ html[data-theme] .app-shell .top-navigation {
   color: color-mix(in srgb, var(--text) 68%, var(--text-muted));
 }
 
-html[data-color-mode="light"] .app-shell .top-navigation,
-html[data-color-mode="light"] .glass-surface.liquid-glass {
-  color: #183241;
+html[data-mode] .app-shell .profile-panel { background: var(--popover-bg); }
+
+html[data-mode] .app-shell .profile-panel,
+html[data-mode] .app-shell .profile-panel * { color: var(--text-main); }
+
+html[data-mode] .project-overview .flow-steps li,
+html[data-mode] .project-overview .specialist-chip,
+html[data-mode] .project-overview .starter-list button,
+html[data-mode] .metric-card,
+html[data-mode] .about-agent,
+html[data-mode] .history-kpi {
+  border: 1px solid var(--card-border);
+  background: var(--card-bg);
+  color: var(--text-main);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
-html[data-color-mode="light"] .app-shell .top-navigation .brand-title,
-html[data-color-mode="light"] .nav-item,
-html[data-color-mode="light"] .metric-card strong,
-html[data-color-mode="light"] .metric-label {
-  color: #183241;
+html[data-mode] .app-shell .top-navigation,
+html[data-mode] .app-shell .top-navigation .brand-title,
+html[data-mode] .app-shell .top-navigation .nav-item,
+html[data-mode] .app-shell .profile-panel,
+html[data-mode] .app-shell .profile-panel * {
+  color: var(--text-main);
+}
+
+html[data-mode] .app-shell .top-navigation .brand-subtitle,
+html[data-mode] .app-shell .top-navigation .visual-switchers label > span,
+html[data-mode] .app-shell .profile-details > span {
+  color: var(--text-muted);
+}
+
+html[data-mode] .app-shell .profile-panel {
+  border: 1px solid var(--card-border);
+  background: var(--popover-bg);
+}
+
+html[data-mode="light"] {
+  --text-main: #17263b;
+  --text-muted: #465a73;
+  --card-bg: rgba(255, 255, 255, .94);
+  --card-subtle: rgba(248, 251, 255, .94);
+  --card-border: rgba(71, 92, 119, .28);
+  --popover-bg: rgba(255, 255, 255, .99);
+  --glass-text: #17263b;
+  --glass-muted: #465a73;
+  --glass-surface: rgba(255, 255, 255, .96);
+  --glass-popover: rgba(255, 255, 255, .99);
+}
+
+html[data-mode="light"] body,
+html[data-mode="light"] .app-shell,
+html[data-mode="light"] .main {
+  color: var(--text-main);
+}
+
+html[data-mode="light"] .glass-surface.liquid-glass,
+html[data-mode="light"] .glass-surface.liquid-glass :is(h1, h2, h3, h4, p, span, strong, small, summary, label, li, time),
+html[data-mode="light"] .app-shell .top-navigation,
+html[data-mode="light"] .app-shell .top-navigation :is(.brand-title, .nav-item, .nav-auth-link) {
+  color: var(--text-main);
+}
+
+html[data-mode="light"] .glass-surface.liquid-glass :is(.muted, .eyebrow, small),
+html[data-mode="light"] .app-shell .top-navigation :is(.brand-subtitle, .visual-switchers label > span),
+html[data-mode="light"] .metric-label,
+html[data-mode="light"] .metric-card small,
+html[data-mode="light"] .flow-note,
+html[data-mode="light"] .overview-copy > p,
+html[data-mode="light"] .overview-purpose span:last-child,
+html[data-mode="light"] .flow-steps li small {
+  color: var(--text-muted);
+}
+
+html[data-mode="light"] :is(.glass-surface--large, .glass-surface--compact, .project-overview, .topbar, .panel, .about-panel, .history-panel, .history-item, .result-card, .task-details-grid > div) {
+  border: 1px solid var(--card-border);
+  background-color: var(--card-bg);
+}
+
+html[data-mode="light"] :is(input, select, textarea, select option) {
+  border-color: var(--card-border);
+  background-color: #fff;
+  color: var(--text-main);
+}
+
+html[data-mode="light"] .app-shell .profile-panel,
+html[data-mode="light"] .app-shell .profile-panel * {
+  color: var(--text-main);
 }
 
 .auth-card-surface {

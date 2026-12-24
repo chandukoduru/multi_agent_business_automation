@@ -6,7 +6,7 @@
   --glass-ease: cubic-bezier(.22, 1, .36, 1);
 }
 
-html[data-color-mode="dark"] {
+html[data-mode="dark"] {
   --glass-blur: 18px;
   --glass-tint-top: 86%;
   --glass-tint-bottom: 82%;
@@ -226,15 +226,15 @@ html[data-color-mode="dark"] {
   color: var(--accent);
 }
 
-html[data-color-mode="dark"] .history-filter-tabs .history-filter-tab.active {
+html[data-mode="dark"] .history-filter-tabs .history-filter-tab.active {
   background: transparent;
 }
 
-html[data-color-mode="dark"] .glass-surface.glass-surface--large.history-panel,
-html[data-color-mode="dark"] .glass-surface.glass-surface--large.project-overview,
-html[data-color-mode="dark"] .glass-surface.glass-surface--large.topbar,
-html[data-color-mode="dark"] .glass-surface.glass-surface--large.about-panel,
-html[data-color-mode="dark"] .glass-surface.glass-surface--large.panel {
+html[data-mode="dark"] .glass-surface.glass-surface--large.history-panel,
+html[data-mode="dark"] .glass-surface.glass-surface--large.project-overview,
+html[data-mode="dark"] .glass-surface.glass-surface--large.topbar,
+html[data-mode="dark"] .glass-surface.glass-surface--large.about-panel,
+html[data-mode="dark"] .glass-surface.glass-surface--large.panel {
   background:
     radial-gradient(ellipse at 8% 0%, color-mix(in srgb, var(--glass-cool) 10%, transparent), transparent 48%),
     radial-gradient(ellipse at 92% 100%, color-mix(in srgb, var(--glass-violet) 8%, transparent), transparent 54%),
@@ -245,10 +245,10 @@ html[data-color-mode="dark"] .glass-surface.glass-surface--large.panel {
     );
 }
 
-html[data-color-mode="dark"] .glass-surface.glass-surface--compact.metric-card,
-html[data-color-mode="dark"] .glass-surface.glass-surface--compact.history-item,
-html[data-color-mode="dark"] .glass-surface.glass-surface--compact.about-agent,
-html[data-color-mode="dark"] .glass-surface.glass-surface--compact.history-kpi {
+html[data-mode="dark"] .glass-surface.glass-surface--compact.metric-card,
+html[data-mode="dark"] .glass-surface.glass-surface--compact.history-item,
+html[data-mode="dark"] .glass-surface.glass-surface--compact.about-agent,
+html[data-mode="dark"] .glass-surface.glass-surface--compact.history-kpi {
   background:
     radial-gradient(ellipse at 8% 0%, color-mix(in srgb, var(--glass-cool) 10%, transparent), transparent 48%),
     radial-gradient(ellipse at 92% 100%, color-mix(in srgb, var(--glass-violet) 8%, transparent), transparent 54%),
@@ -259,7 +259,7 @@ html[data-color-mode="dark"] .glass-surface.glass-surface--compact.history-kpi {
     );
 }
 
-html[data-color-mode="dark"] .glass-surface--compact.history-item {
+html[data-mode="dark"] .glass-surface--compact.history-item {
   color: var(--text);
 }
 
@@ -307,15 +307,15 @@ html[data-color-mode="dark"] .glass-surface--compact.history-item {
   color: #ab4242;
 }
 
-html[data-color-mode="dark"] .history-kpi-approved strong {
+html[data-mode="dark"] .history-kpi-approved strong {
   color: #72d5a3;
 }
 
-html[data-color-mode="dark"] .history-kpi-awaiting strong {
+html[data-mode="dark"] .history-kpi-awaiting strong {
   color: #f0c777;
 }
 
-html[data-color-mode="dark"] .history-kpi-failed strong {
+html[data-mode="dark"] .history-kpi-failed strong {
   color: #f08f8f;
 }
 

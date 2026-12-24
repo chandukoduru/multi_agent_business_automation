@@ -6,6 +6,10 @@ import BackgroundLayer from "./BackgroundLayer.jsx";
 import GlassSurface, { LiquidGlassSvgDefs } from "./GlassSurface.jsx";
 
 function getApiBase() {
+  if (import.meta.env.VITE_API_URL) {
+    return new URL(import.meta.env.VITE_API_URL, window.location.origin).origin;
+  }
+  if (import.meta.env.PROD) return "";
   const pageHost = window.location.hostname;
   const fallback = `${window.location.protocol}//${pageHost}:8000`;
   const apiUrl = new URL(import.meta.env.VITE_API_URL || fallback);
@@ -122,7 +126,7 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    document.documentElement.dataset.colorMode = colorMode;
+    document.documentElement.dataset.mode = colorMode;
     localStorage.setItem("bizagent-theme", theme);
     localStorage.setItem("bizagent-color-mode", colorMode);
   }, [theme, colorMode]);
